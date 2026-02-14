@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flow Zone
+
+A room reservation system for deep-focus/concentration rooms. The UI is entirely in Persian (Farsi) with RTL layout.
+
+## Tech Stack
+
+- **Next.js 16** (App Router, standalone output) with **React 19** and **TypeScript**
+- **Tailwind CSS v4** with oklch() color model
+- **Shadcn/ui** for UI primitives
+- **Framer Motion** for animations, **SWR** for data fetching
+- **NodeCache** for server-side in-memory storage (no database)
+- **Kalameh** custom Persian font
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Docker
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker compose up --build
+```
 
-## Learn More
+## API Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/user` | POST | Create user |
+| `/api/user/[id]` | GET/PUT | Fetch/update user |
+| `/api/rooms` | GET | List all rooms |
+| `/api/rooms/[roomId]/schedule` | GET | Weekly schedule |
+| `/api/reservations` | POST | Create reservation |
+| `/api/reservations/[reservationId]` | DELETE | Cancel reservation |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Business Rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Max 1 time slot per user per day
+- Cannot book past slots or past dates
+- Time slots: 9-11, 11-13, 13-15, 15-17, 17-19
